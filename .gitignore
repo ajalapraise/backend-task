@@ -1,0 +1,15 @@
+# Binaries
+backend-assignment
+/main
+*.exe
+*.test
+*.out
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Go workspace junk
+go.work
+go.work.sum
