@@ -14,7 +14,7 @@ Everything is in-memory (no DB), runs as one binary on one port, and is concurre
 Requires **Go 1.22+** (uses `http.ServeMux` method-prefixed routing and `r.PathValue`).
 
 ```bash
-git clone <this-repo>
+git clone <https://github.com/ajalapraise/backend-task.git>
 cd backend-assignment
 go run .            # listens on :8080 by default
 # or, override the port:
@@ -38,11 +38,11 @@ Request body:
 }
 ```
 
-| Status | When |
-|---|---|
-| `201 Created` | Request was accepted. (Chose 201 because each accepted request creates a new logical event in the limiter's history.) |
-| `400 Bad Request` | Invalid JSON / missing or empty `user_id` / missing `payload` / unknown fields / trailing data |
-| `429 Too Many Requests` | User exceeded 5 accepts in the current rolling 60-second window. Sets `Retry-After` header (seconds). |
+| Status                  | When                                                                                                                  |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `201 Created`           | Request was accepted. (Chose 201 because each accepted request creates a new logical event in the limiter's history.) |
+| `400 Bad Request`       | Invalid JSON / missing or empty `user_id` / missing `payload` / unknown fields / trailing data                        |
+| `429 Too Many Requests` | User exceeded 5 accepts in the current rolling 60-second window. Sets `Retry-After` header (seconds).                 |
 
 Success body:
 
@@ -234,13 +234,13 @@ The thumbnail is set to the first image URL ever attached, and never automatical
 
 ### Validation rules (apply to both create and append)
 
-| Field | Rule |
-|---|---|
-| `name` | required, non-empty after trim, ≤ 256 chars |
-| `sku` | required, non-empty after trim, ≤ 64 chars, unique |
-| `image_urls[i]`, `video_urls[i]` | `http://` or `https://` scheme, non-empty host, ≤ 2048 chars |
-| `image_urls`, `video_urls` (per request) | ≤ 20 URLs each |
-| body | unknown JSON fields are rejected; only one top-level JSON value allowed |
+| Field                                    | Rule                                                                    |
+| ---------------------------------------- | ----------------------------------------------------------------------- |
+| `name`                                   | required, non-empty after trim, ≤ 256 chars                             |
+| `sku`                                    | required, non-empty after trim, ≤ 64 chars, unique                      |
+| `image_urls[i]`, `video_urls[i]`         | `http://` or `https://` scheme, non-empty host, ≤ 2048 chars            |
+| `image_urls`, `video_urls` (per request) | ≤ 20 URLs each                                                          |
+| body                                     | unknown JSON fields are rejected; only one top-level JSON value allowed |
 
 Validation errors return a single 400 with all field-level problems in `details`:
 
@@ -249,8 +249,11 @@ Validation errors return a single 400 with all field-level problems in `details`
   "error": "validation_failed",
   "message": "name: must be a non-empty string; image_urls[0]: must use http:// or https:// scheme",
   "details": [
-    {"field": "name", "message": "must be a non-empty string"},
-    {"field": "image_urls[0]", "message": "must use http:// or https:// scheme"}
+    { "field": "name", "message": "must be a non-empty string" },
+    {
+      "field": "image_urls[0]",
+      "message": "must use http:// or https:// scheme"
+    }
   ]
 }
 ```
